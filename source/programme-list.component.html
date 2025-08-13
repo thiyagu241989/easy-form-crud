@@ -1,0 +1,172 @@
+<!-- Start::row-1 -->
+<div class="row">
+  <div class="col-xl-12">
+    <div class="card custom-card">
+      <div class="card-header justify-content-between">
+        <div class="card-title">Programme</div>
+       @if(CHECK_PERMISSION_KEY | checkPermission: PERMISSIONS_ACTION_SUFFIX_KEYS.ADD){
+        <div class="d-flex">
+          <button
+            class="bt btn-sm btn-primary label-btn"
+            data-bs-toggle="modal"
+            data-bs-target="#exampleModal"
+            (click)="createNew()"
+          >
+            <i class="bi bi-plus-square label-btn-icon me-2"></i>
+            Create Programme
+          </button>
+          <!-- Start::add modal -->
+        </div>
+       }
+      </div>
+      <div class="card-body">
+        @if(CHECK_PERMISSION_KEY | checkPermission: PERMISSIONS_ACTION_SUFFIX_KEYS.LIST){
+          @if(config){
+            <app-data-table
+            [config]="config"
+            #programmeTable
+            (noData)="onNoData($event)"
+            (onAction)="onActionClick($event)"
+          ></app-data-table>
+          }
+         }@else{
+          <app-alert-info></app-alert-info>
+         }
+      </div>
+    </div>
+  </div>
+</div>
+<!--End::row-1 -->
+
+<ng-template #formModal let-modal>
+  <div class="modal-header">
+    <h6 class="modal-title" id="exampleModalLabel1">
+      {{ controlClicked }} Programme 
+    </h6>
+    <button
+      type="button"
+      class="btn-close"
+      (click)="closeModal()"
+      aria-label="Close"
+    ></button>
+  </div>
+  <form [formGroup]="programmeForm" (submit)="onSubmit($event)">
+    <div class="modal-body">
+      <div class="row gy-3">
+        <div class="col-md-6 mb-3">
+          <label for="blog-title" class="form-label">Department Name</label>
+          <ng-select
+            class="form-select form-control p-0"
+            [placeholder]="'Select '"
+            [items]="departments"
+            formControlName="p_dept_id"
+            bindLabel="name"
+            bindValue="id"
+            [ngClass]="{
+              'is-invalid':
+              programmeFormControl['p_dept_id'].invalid &&
+              programmeFormControl['p_dept_id'].touched
+            }"
+          >
+          </ng-select>
+          <div class="invalid-feedback">
+             Department Name is required
+          </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+          <label for="recipient-name" class="col-form-label"
+            >Programme Name</label
+          >
+          <input
+            value=""
+            type="text"
+            class="form-control"
+            
+            formControlName="p_name"
+            [ngClass]="{
+              'is-invalid':
+                programmeFormControl['p_name'].invalid &&
+                programmeFormControl['p_name'].touched
+            }"
+          />
+          <div class="invalid-feedback"> Programme name is required</div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="message-text" class="col-form-label"
+            >Programme Code</label
+          >
+          <input
+            value=""
+            type="text"
+            class="form-control"
+            
+            formControlName="p_code"
+            [ngClass]="{
+              'is-invalid':
+                programmeFormControl['p_code'].invalid &&
+                programmeFormControl['p_code'].touched
+            }"
+          />
+          <div class="invalid-feedback">Programme Code is required</div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label for="blog-title" class="form-label"
+            >Type of Programme</label
+          >
+          <ng-select
+            class="form-select form-control p-0"
+            [placeholder]="'Select '"
+            [items]="typeOfProgrammes"
+            formControlName="p_type_of_programme"
+            bindLabel="name"
+            bindValue="id"
+            [ngClass]="{
+              'is-invalid':
+              programmeFormControl['p_type_of_programme'].invalid &&
+              programmeFormControl['p_type_of_programme'].touched
+            }"
+          >
+          </ng-select>
+          <div class="invalid-feedback">
+             Type of Programme is required
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+    <div class="modal-footer">
+      @if(controlClicked !== actionView){
+      <button
+        type="button"
+        class="btn btn-light m-1"
+        data-bs-dismiss="modal"
+        (click)="closeModal()"
+      >
+        Close
+      </button>
+
+      @if(state().loading){
+      <button
+        class="btn btn-success-gradient btn-wave m-1"
+        type="button"
+        disabled
+      >
+        <span
+          class="spinner-grow spinner-grow-sm align-middle"
+          role="status"
+          aria-hidden="true"
+        ></span>
+        {{ loadingMsg }}
+      </button>
+      } @else {
+      <button type="submit" class="btn btn-success-gradient btn-wave m-1">
+        Save <i class="bi bi-save ms-2"></i>
+      </button>
+      }
+    }
+    </div>
+  </form>
+</ng-template>
